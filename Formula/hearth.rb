@@ -4,15 +4,11 @@ class Hearth < Formula
   version "0.1.0"
   license any_of: ["MIT", "Apache-2.0"]
 
-  on_macos do
-    if Hardware::CPU.arm?
-      url "https://github.com/cryt3rion/hearth/releases/download/v#{version}/hearth-v#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "REPLACE_AARCH64_APPLE_DARWIN_SHA256"
-    else
-      url "https://github.com/cryt3rion/hearth/releases/download/v#{version}/hearth-v#{version}-x86_64-apple-darwin.tar.gz"
-      sha256 "REPLACE_X86_64_APPLE_DARWIN_SHA256"
-    end
-  end
+  depends_on arch: :arm64
+  depends_on :macos
+
+  url "https://github.com/cryt3rion/hearth/releases/download/v#{version}/hearth-v#{version}-aarch64-apple-darwin.tar.gz"
+  sha256 "4721ce0b853e3885691f0d66e0bc0355f61a262c673a04740680e704ef49ef48"
 
   def install
     bin.install "hearth"
